@@ -5,7 +5,7 @@ require_relative "utils"
 
 module RbsDiscard
   module Discard
-    def self.all #: Array[singleton(Discard::Model)]
+    def self.all #: Array[singleton(::Discard::Model)]
       ObjectSpace.each_object.select do |obj|
         obj.is_a?(Class) && obj.ancestors.include?(::Discard::Model)
       rescue StandardError
@@ -13,7 +13,7 @@ module RbsDiscard
       end
     end
 
-    # @rbs klass: singleton(Discard::Model)
+    # @rbs klass: singleton(::Discard::Model)
     def self.class_to_rbs(klass) #: String
       Generator.new(klass).generate
     end
@@ -21,10 +21,10 @@ module RbsDiscard
     class Generator
       include Utils
 
-      attr_reader :klass #: singleton(Discard::Model)
+      attr_reader :klass #: singleton(::Discard::Model)
       attr_reader :klass_name #: String
 
-      # @rbs klass: singleton(Discard::Model)
+      # @rbs klass: singleton(::Discard::Model)
       def initialize(klass) #: void
         @klass = klass
         @klass_name = klass.name || ""

@@ -2,20 +2,20 @@
 
 module RbsDiscard
   module Discard
-    def self.all: () -> Array[singleton(Discard::Model)]
+    def self.all: () -> Array[singleton(::Discard::Model)]
 
-    # @rbs klass: singleton(Discard::Model)
-    def self.class_to_rbs: (singleton(Discard::Model) klass) -> String
+    # @rbs klass: singleton(::Discard::Model)
+    def self.class_to_rbs: (singleton(::Discard::Model) klass) -> String
 
     class Generator
       include Utils
 
-      attr_reader klass: singleton(Discard::Model)
+      attr_reader klass: singleton(::Discard::Model)
 
       attr_reader klass_name: String
 
-      # @rbs klass: singleton(Discard::Model)
-      def initialize: (singleton(Discard::Model) klass) -> void
+      # @rbs klass: singleton(::Discard::Model)
+      def initialize: (singleton(::Discard::Model) klass) -> void
 
       def generate: () -> String
 
